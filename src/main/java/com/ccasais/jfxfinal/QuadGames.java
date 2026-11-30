@@ -8,10 +8,14 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
-import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
+
+// Para crear los juegos necesitaremos Random y Scanner
+import java.util.Random;
+import java.util.Scanner;
 
 import java.io.IOException;
 
@@ -22,6 +26,7 @@ public class QuadGames extends Application {
     private static Insets REGULAR = new Insets(10, 10, 10, 10);
     private static Scene main;
     private static Scene[] games = new Scene[4];
+    private static
     @Override
     public void start(Stage stage) throws IOException {
         stage.setTitle("CryMySong presenta: CuatroJuegos");
@@ -58,8 +63,15 @@ public class QuadGames extends Application {
 
         // Inicializamos las pantallas y asignamos la pantalla de inicio
         main = new Scene(root0, 640,480);
+        games[0] = new Scene(,640, 480);
         stage.setScene(main);
         stage.show();
+    }
+    private static VBox ariGuess () {
+        VBox root1 = new VBox();
+        HBox operation = new HBox();
+
+        return root1;
     }
 
     private static void main (String[] args) {launch();}
