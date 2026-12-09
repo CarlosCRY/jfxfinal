@@ -6,6 +6,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -26,7 +27,8 @@ public class QuadGames extends Application {
     private static Insets REGULAR = new Insets(10, 10, 10, 10);
     private static Scene main;
     private static Scene[] games = new Scene[4];
-    private static
+    private static Random random = new Random();
+    private static Scanner scr = new Scanner(System.in);
     @Override
     public void start(Stage stage) throws IOException {
         stage.setTitle("CryMySong presenta: CuatroJuegos");
@@ -47,7 +49,7 @@ public class QuadGames extends Application {
             gButtons[i] = new Button();
             gButtons[i].setPrefSize(200, 120);
         }
-        gButtons[0].setText("1");
+        gButtons[0].setText("OperAdivinación");
         gamebuttons.add(gButtons[0], 0, 0);
         gButtons[1].setText("2");
         gamebuttons.add(gButtons[1], 1, 0);
@@ -63,13 +65,40 @@ public class QuadGames extends Application {
 
         // Inicializamos las pantallas y asignamos la pantalla de inicio
         main = new Scene(root0, 640,480);
-        games[0] = new Scene(,640, 480);
+        games[0] = new Scene(ariGuess(),640, 480);
         stage.setScene(main);
         stage.show();
     }
-    private static VBox ariGuess () {
+    public static VBox ariGuess () {
+        Font fSize = new Font(18);
+        Insets iMargin = new Insets(40, 20, 40, 20 );
         VBox root1 = new VBox();
+        Label heading = new Label("Adivina la parte que falta");
+        heading.setFont(new Font(20));
+        VBox.setMargin(heading, iMargin);
         HBox operation = new HBox();
+        Label num1 = new Label();
+        Label ope = new Label();
+        Label num2 = new Label();
+        Label equa = new Label("=");
+        Label result = new Label();
+        HBox.setMargin(num1, iMargin);
+        num1.setFont(fSize);
+        HBox.setMargin(num2, iMargin);
+        num2.setFont(fSize);
+        HBox.setMargin(ope, iMargin);
+        ope.setFont(fSize);
+        HBox.setMargin(equa, iMargin);
+        equa.setFont(fSize);
+        HBox.setMargin(result, iMargin);
+        result.setFont(fSize);
+        operation.getChildren().addAll(num1,ope,num2,equa,result);
+        TextField input = new TextField();
+        VBox.setMargin(input, iMargin);
+        Button aInput = new Button("Aceptar");
+        VBox.setMargin(aInput, iMargin);
+        root1.getChildren().addAll(heading, operation, input, aInput);
+
 
         return root1;
     }
