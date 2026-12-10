@@ -24,9 +24,10 @@ import static javafx.scene.text.TextAlignment.CENTER;
 
 public class QuadGames extends Application {
     private static int COMOQUECUATRO = 4;
-    private static Insets REGULAR = new Insets(10, 10, 10, 10);
+    private static Insets IMARGIN = new Insets(10, 10, 10, 10);
+    private static Font FSIZE = new Font(18);
     private static Scene main;
-    private static Scene[] games = new Scene[4];
+    private static Scene[] games = new Scene[COMOQUECUATRO];
     private static Random random = new Random();
     private static Scanner scr = new Scanner(System.in);
     @Override
@@ -39,18 +40,19 @@ public class QuadGames extends Application {
                 "Elige el juego que prefieras y G-O-Z-A");
         greetings.setFont(new Font(20));
         greetings.setTextAlignment(CENTER);
-        VBox.setMargin(greetings, REGULAR);
+        VBox.setMargin(greetings, IMARGIN);
         // Panel con los 4 botones para acceder a los juegos.
         GridPane gamebuttons = new GridPane();
         gamebuttons.setVgap(10);
         gamebuttons.setHgap(10);
-        Button[] gButtons = new Button[4];
+        Button[] gButtons = new Button[COMOQUECUATRO];
         for (int i = 0; i < COMOQUECUATRO; i++) {
             gButtons[i] = new Button();
             gButtons[i].setPrefSize(200, 120);
         }
         gButtons[0].setText("OperAdivinación");
         gamebuttons.add(gButtons[0], 0, 0);
+        gButtons[0].setOnAction(e -> stage.setScene(games[0]));
         gButtons[1].setText("2");
         gamebuttons.add(gButtons[1], 1, 0);
         gButtons[2].setText("3");
@@ -58,50 +60,83 @@ public class QuadGames extends Application {
         gButtons[3].setText("4");
         gamebuttons.add(gButtons[3], 1, 1);
         gamebuttons.setAlignment(Pos.CENTER);
-        VBox.setMargin(gamebuttons, REGULAR);
+        VBox.setMargin(gamebuttons, IMARGIN);
         // Asignamos todo a la raíz de la pantalla principal.
         root0.getChildren().addAll(greetings, gamebuttons);
         root0.setAlignment(Pos.CENTER);
 
-        // Inicializamos las pantallas y asignamos la pantalla de inicio
+        // Inicializamos la pantalla de inicio
         main = new Scene(root0, 640,480);
-        games[0] = new Scene(ariGuess(),640, 480);
-        stage.setScene(main);
-        stage.show();
-    }
-    public static VBox ariGuess () {
-        Font fSize = new Font(18);
-        Insets iMargin = new Insets(40, 20, 40, 20 );
+
+        //
+        // Primer juego: OperAdivinación
+        //
+
+        // Las variables del juego
+        int success1 = 0;
+        int fails1 = 0;
+        int n1 = random.nextInt(1, 10);
+        int n2 = random.nextInt(1, 10);
+        int op = random.nextInt(0, 4);
+        double nr = operator(n1, n2, op);
         VBox root1 = new VBox();
-        Label heading = new Label("Adivina la parte que falta");
+        Label heading = new Label("Adivina la parte que falta\nLos números están entre 1 y 9\n" +
+                "La operación puede ser una suma, resta, multiplicación o división");
         heading.setFont(new Font(20));
-        VBox.setMargin(heading, iMargin);
+        VBox.setMargin(heading, IMARGIN);
         HBox operation = new HBox();
         Label num1 = new Label();
         Label ope = new Label();
         Label num2 = new Label();
         Label equa = new Label("=");
         Label result = new Label();
-        HBox.setMargin(num1, iMargin);
-        num1.setFont(fSize);
-        HBox.setMargin(num2, iMargin);
-        num2.setFont(fSize);
-        HBox.setMargin(ope, iMargin);
-        ope.setFont(fSize);
-        HBox.setMargin(equa, iMargin);
-        equa.setFont(fSize);
-        HBox.setMargin(result, iMargin);
-        result.setFont(fSize);
+        HBox.setMargin(num1, IMARGIN);
+        num1.setFont(FSIZE);
+        HBox.setMargin(num2, IMARGIN);
+        num2.setFont(FSIZE);
+        HBox.setMargin(ope, IMARGIN);
+        ope.setFont(FSIZE);
+        HBox.setMargin(equa, IMARGIN);
+        equa.setFont(FSIZE);
+        HBox.setMargin(result, IMARGIN);
+        result.setFont(FSIZE);
         operation.getChildren().addAll(num1,ope,num2,equa,result);
         TextField input = new TextField();
-        VBox.setMargin(input, iMargin);
+        VBox.setMargin(input, IMARGIN);
         Button aInput = new Button("Aceptar");
-        VBox.setMargin(aInput, iMargin);
-        root1.getChildren().addAll(heading, operation, input, aInput);
+        aInput.setFont(FSIZE);
+        VBox.setMargin(aInput, IMARGIN);
+        Label notice = new Label();
+        notice.setFont(FSIZE);
+        VBox.setMargin(notice, IMARGIN);
+        Button returner = new Button("Volver al menú de inicio");
+        returner.setFont(FSIZE);
+        VBox.setMargin(returner, IMARGIN);
+        returner.setOnAction(e -> stage.setScene(main));
+        root1.getChildren().addAll(heading, operation, input, aInput, notice, returner);
+        root1.setAlignment(Pos.CENTER);
 
+        games[0] = new Scene(root1,640, 480);
 
-        return root1;
+        // Asignamos la pantalla de inicio
+        stage.setScene(main);
+        stage.show();
     }
+    private static double operator (int x, int y, int o) {
+        switch (o) {
+            case 0:
+                return x + y;
+            case 1:
+                return x - y;
+            case 2:
+                return x * y;
+            case 3:
+                return x / y;
+            default:
+                return 0;
+        }
+    }
+
 
     private static void main (String[] args) {launch();}
 }
