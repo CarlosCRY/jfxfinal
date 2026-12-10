@@ -79,17 +79,35 @@ public class QuadGames extends Application {
         int n2 = random.nextInt(1, 10);
         int op = random.nextInt(0, 4);
         double nr = operator(n1, n2, op);
+        // La raiz
         VBox root1 = new VBox();
+        // El panel de puntuación
+        HBox score1 = new HBox();
+        Label scoring1 = new Label("Aciertos");
+        HBox.setMargin(scoring1, IMARGIN);
+        scoring1.setFont(FSIZE);
+        Label sn1 = new Label(String.valueOf(success1));
+        HBox.setMargin(sn1, IMARGIN);
+        sn1.setFont(FSIZE);
+        Label failing1 = new Label("Fallos");
+        HBox.setMargin(failing1, IMARGIN);
+        failing1.setFont(FSIZE);
+        Label fn1 = new Label(String.valueOf(fails1));
+        HBox.setMargin(fn1, IMARGIN);
+        fn1.setFont(FSIZE);
+        score1.getChildren().addAll(scoring1, sn1, failing1, fn1);
+        score1.setAlignment(Pos.TOP_RIGHT);
         Label heading = new Label("Adivina la parte que falta\nLos números están entre 1 y 9\n" +
                 "La operación puede ser una suma, resta, multiplicación o división");
         heading.setFont(new Font(20));
+        heading.setTextAlignment(CENTER);
         VBox.setMargin(heading, IMARGIN);
         HBox operation = new HBox();
-        Label num1 = new Label();
-        Label ope = new Label();
-        Label num2 = new Label();
+        Label num1 = new Label(String.valueOf(n1));
+        Label ope = new Label(assignOper(op));
+        Label num2 = new Label(String.valueOf(n2));
         Label equa = new Label("=");
-        Label result = new Label();
+        Label result = new Label(String.valueOf(nr));
         HBox.setMargin(num1, IMARGIN);
         num1.setFont(FSIZE);
         HBox.setMargin(num2, IMARGIN);
@@ -101,8 +119,10 @@ public class QuadGames extends Application {
         HBox.setMargin(result, IMARGIN);
         result.setFont(FSIZE);
         operation.getChildren().addAll(num1,ope,num2,equa,result);
+        operation.setAlignment(Pos.CENTER);
         TextField input = new TextField();
         VBox.setMargin(input, IMARGIN);
+        input.setMaxWidth(40);
         Button aInput = new Button("Aceptar");
         aInput.setFont(FSIZE);
         VBox.setMargin(aInput, IMARGIN);
@@ -113,7 +133,7 @@ public class QuadGames extends Application {
         returner.setFont(FSIZE);
         VBox.setMargin(returner, IMARGIN);
         returner.setOnAction(e -> stage.setScene(main));
-        root1.getChildren().addAll(heading, operation, input, aInput, notice, returner);
+        root1.getChildren().addAll(score1, heading, operation, input, aInput, notice, returner);
         root1.setAlignment(Pos.CENTER);
 
         games[0] = new Scene(root1,640, 480);
@@ -134,6 +154,21 @@ public class QuadGames extends Application {
                 return x / y;
             default:
                 return 0;
+        }
+    }
+
+    private static String assignOper (int o) {
+        switch (o) {
+            case 0:
+                return "+";
+            case 1:
+                return "-";
+            case 2:
+                return "x";
+            case 3:
+                return ":";
+            default:
+                return "?";
         }
     }
 
