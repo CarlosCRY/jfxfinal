@@ -146,7 +146,7 @@ public class QuadGames extends Application {
         aInput.setFont(FSIZE);
         VBox.setMargin(aInput, IMARGIN);
         aInput.setOnAction(e ->
-
+                if (input.equals())
                 );
         // Aviso del resultado del input
         Label notice = new Label();
