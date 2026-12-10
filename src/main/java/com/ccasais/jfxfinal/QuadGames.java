@@ -79,6 +79,7 @@ public class QuadGames extends Application {
         int n2 = random.nextInt(1, 10);
         int op = random.nextInt(0, 4);
         double nr = operator(n1, n2, op);
+        int position = random.nextInt(0, 4);
         // La raiz
         VBox root1 = new VBox();
         // El panel de puntuación
@@ -89,19 +90,27 @@ public class QuadGames extends Application {
         Label sn1 = new Label(String.valueOf(success1));
         HBox.setMargin(sn1, IMARGIN);
         sn1.setFont(FSIZE);
+        sn1.textProperty().addListener((
+                observable, oldValue, newValue) -> sn1.setText(newValue)
+        );
         Label failing1 = new Label("Fallos");
         HBox.setMargin(failing1, IMARGIN);
         failing1.setFont(FSIZE);
         Label fn1 = new Label(String.valueOf(fails1));
+        fn1.textProperty().addListener((
+                observable, oldValue, newValue) -> fn1.setText(newValue)
+        );
         HBox.setMargin(fn1, IMARGIN);
         fn1.setFont(FSIZE);
         score1.getChildren().addAll(scoring1, sn1, failing1, fn1);
         score1.setAlignment(Pos.TOP_RIGHT);
+        // Las instrucciones
         Label heading = new Label("Adivina la parte que falta\nLos números están entre 1 y 9\n" +
                 "La operación puede ser una suma, resta, multiplicación o división");
         heading.setFont(new Font(20));
         heading.setTextAlignment(CENTER);
         VBox.setMargin(heading, IMARGIN);
+        // La operación
         HBox operation = new HBox();
         Label num1 = new Label(String.valueOf(n1));
         Label ope = new Label(assignOper(op));
@@ -118,17 +127,32 @@ public class QuadGames extends Application {
         equa.setFont(FSIZE);
         HBox.setMargin(result, IMARGIN);
         result.setFont(FSIZE);
+        if (position == 0) {
+            num1.setText("?");
+        } else if (position == 1) {
+            ope.setText("?");
+        } else if (position == 2) {
+            num2.setText("?");
+        } else {
+            result.setText("?");
+        }
         operation.getChildren().addAll(num1,ope,num2,equa,result);
         operation.setAlignment(Pos.CENTER);
+        // La parte interactiva
         TextField input = new TextField();
         VBox.setMargin(input, IMARGIN);
         input.setMaxWidth(40);
         Button aInput = new Button("Aceptar");
         aInput.setFont(FSIZE);
         VBox.setMargin(aInput, IMARGIN);
+        aInput.setOnAction(e ->
+
+                );
+        // Aviso del resultado del input
         Label notice = new Label();
         notice.setFont(FSIZE);
         VBox.setMargin(notice, IMARGIN);
+        // Botón menú principal.
         Button returner = new Button("Volver al menú de inicio");
         returner.setFont(FSIZE);
         VBox.setMargin(returner, IMARGIN);
