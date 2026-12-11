@@ -23,11 +23,21 @@ import java.io.IOException;
 import static javafx.scene.text.TextAlignment.CENTER;
 
 public class QuadGames extends Application {
-    private static int COMOQUECUATRO = 4;
-    private static Insets IMARGIN = new Insets(10, 10, 10, 10);
-    private static Font FSIZE = new Font(18);
+    // Varios valores de instancia para que sean constantes
+    private static final int COMOQUECUATRO = 4;
+    private static final Insets IMARGIN = new Insets(10, 10, 10, 10);
+    private static final Font FSIZE = new Font(18);
     private static Scene main;
     private static Scene[] games = new Scene[COMOQUECUATRO];
+    // Para que tengan permanencia
+    private static int[] success = new int[COMOQUECUATRO];
+    private static int[] fail = new int[COMOQUECUATRO];
+    // Variables estáticas de el primer juego
+    private int n1;
+    private int n2;
+    private int op;
+    private double nr;
+    private int position;
     private static Random random = new Random();
     private static Scanner scr = new Scanner(System.in);
 
@@ -74,8 +84,6 @@ public class QuadGames extends Application {
         //
 
         // Las variables del juego
-        int success1 = 0;
-        int fails1 = 0;
         int n1 = random.nextInt(1, 10);
         int n2 = random.nextInt(1, 10);
         int op = random.nextInt(0, 4);
@@ -88,13 +96,13 @@ public class QuadGames extends Application {
         Label scoring1 = new Label("Aciertos");
         HBox.setMargin(scoring1, IMARGIN);
         scoring1.setFont(FSIZE);
-        Label sn1 = new Label(String.valueOf(success1));
+        Label sn1 = new Label(String.valueOf(success[0]));
         HBox.setMargin(sn1, IMARGIN);
         sn1.setFont(FSIZE);
         Label failing1 = new Label("Fallos");
         HBox.setMargin(failing1, IMARGIN);
         failing1.setFont(FSIZE);
-        Label fn1 = new Label(String.valueOf(fails1));
+        Label fn1 = new Label(String.valueOf(fail[0]));
         HBox.setMargin(fn1, IMARGIN);
         fn1.setFont(FSIZE);
         score1.getChildren().addAll(scoring1, sn1, failing1, fn1);
@@ -152,8 +160,8 @@ public class QuadGames extends Application {
                         if ((position == 0 && input.getText().strip().equals(String.valueOf(n1))) ||
                                 (position == 2 && input.getText().strip().equals(String.valueOf(n2))) ||
                                     (position == 3 && input.getText().strip().equals(String.valueOf(nr)))) {
-                            game1Success(success1, n1, n2, op, nr, position);
-                            sn1.setText(String.valueOf(success1));
+                            game1Success(success[0], n1, n2, op, nr, position);
+                            sn1.setText(String.valueOf(success[0]));
                             num1.setText(String.valueOf(n1));
                             num2.setText(String.valueOf(n2));
                             result.setText(String.valueOf(nr));
@@ -170,12 +178,16 @@ public class QuadGames extends Application {
                             notice.setText("¡Acertaste! Prueba con una nueva operación");
                         } else if ((position == 1 && op == 0 && input.getText().strip().equals("+")) ||
                                 (position == 1 && op == 1 && input.getText().strip().equals("-")) ||
-                                        (position == 1 && op == 2 && input.getText().strip()
-                                                .equalsIgnoreCase("x") ||
-                                                input.getText().strip().equals("*")) ||
-                                                (position == 1 && op == 3 && input.getText().strip().equals(":") ||
-                                                input.getText().strip().equals("/"))) {
-                            game1Success(success1, n1, n2, op, nr, position);
+                                        (position == 1 && op == 2 && (input.getText().strip().equalsIgnoreCase("x")
+                                                || input.getText().strip().equals("*"))) ||
+                                                (position == 1 && op == 3 && (input.getText().strip().equals(":") ||
+                                                input.getText().strip().equals("/")))) {
+                            game1Success(success[0], n1, n2, op, nr, position);
+                            sn1.setText(String.valueOf(success[0]));
+                            num1.setText(String.valueOf(n1));
+                            num2.setText(String.valueOf(n2));
+                            result.setText(String.valueOf(nr));
+                            ope.setText(assignOper(op));
                             if (position == 0) {
                                 num1.setText("?");
                             } else if (position == 1) {
@@ -187,6 +199,9 @@ public class QuadGames extends Application {
                             }
                             notice.setText("¡Acertaste! Prueba con una nueva operación");
                         } else {
+                            fail[0]++;
+                            fn1.setText(String.valueOf(fail[0]));
+                            notice.setText("¡Fallaste! Intenta de nuevo");
                         }
                     }
                 });
@@ -235,19 +250,13 @@ public class QuadGames extends Application {
         }
     }
 
-    private static void game1Success(int s, int n1, int n2, int o, double r, int p) {
-        s++;
+    private void game1assign() {
         n1 = random.nextInt(1, 10);
         n2 = random.nextInt(1, 10);
         o = random.nextInt(0, 4);
         r = operator(n1, n2, o);
         p = random.nextInt(0, 4);
     }
-
-    private static void game1Faulire(int f) {
-        f++;
-    }
-
 
     private static void main(String[] args) {
         launch();
