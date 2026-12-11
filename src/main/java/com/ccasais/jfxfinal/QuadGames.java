@@ -30,6 +30,7 @@ public class QuadGames extends Application {
     private static Scene[] games = new Scene[COMOQUECUATRO];
     private static Random random = new Random();
     private static Scanner scr = new Scanner(System.in);
+
     @Override
     public void start(Stage stage) throws IOException {
         stage.setTitle("CryMySong presenta: CuatroJuegos");
@@ -66,7 +67,7 @@ public class QuadGames extends Application {
         root0.setAlignment(Pos.CENTER);
 
         // Inicializamos la pantalla de inicio
-        main = new Scene(root0, 640,480);
+        main = new Scene(root0, 640, 480);
 
         //
         // Primer juego: OperAdivinación
@@ -90,16 +91,10 @@ public class QuadGames extends Application {
         Label sn1 = new Label(String.valueOf(success1));
         HBox.setMargin(sn1, IMARGIN);
         sn1.setFont(FSIZE);
-        sn1.textProperty().addListener((
-                observable, oldValue, newValue) -> sn1.setText(newValue)
-        );
         Label failing1 = new Label("Fallos");
         HBox.setMargin(failing1, IMARGIN);
         failing1.setFont(FSIZE);
         Label fn1 = new Label(String.valueOf(fails1));
-        fn1.textProperty().addListener((
-                observable, oldValue, newValue) -> fn1.setText(newValue)
-        );
         HBox.setMargin(fn1, IMARGIN);
         fn1.setFont(FSIZE);
         score1.getChildren().addAll(scoring1, sn1, failing1, fn1);
@@ -136,7 +131,7 @@ public class QuadGames extends Application {
         } else {
             result.setText("?");
         }
-        operation.getChildren().addAll(num1,ope,num2,equa,result);
+        operation.getChildren().addAll(num1, ope, num2, equa, result);
         operation.setAlignment(Pos.CENTER);
         // La parte interactiva
         TextField input = new TextField();
@@ -145,13 +140,56 @@ public class QuadGames extends Application {
         Button aInput = new Button("Aceptar");
         aInput.setFont(FSIZE);
         VBox.setMargin(aInput, IMARGIN);
-        aInput.setOnAction(e ->
-                if (input.equals())
-                );
         // Aviso del resultado del input
         Label notice = new Label();
         notice.setFont(FSIZE);
         VBox.setMargin(notice, IMARGIN);
+        // Definimos aquí lo que hace "aInput" para que sepa que "notice" existe
+        aInput.setOnAction(e -> {
+                    if (input.getText().isEmpty()) {
+                        notice.setText("¡Oye! ¡Deja de pulsar el botón sin escribir nada antes!");
+                    } else {
+                        if ((position == 0 && input.getText().strip().equals(String.valueOf(n1))) ||
+                                (position == 2 && input.getText().strip().equals(String.valueOf(n2))) ||
+                                    (position == 3 && input.getText().strip().equals(String.valueOf(nr)))) {
+                            game1Success(success1, n1, n2, op, nr, position);
+                            sn1.setText(String.valueOf(success1));
+                            num1.setText(String.valueOf(n1));
+                            num2.setText(String.valueOf(n2));
+                            result.setText(String.valueOf(nr));
+                            ope.setText(assignOper(op));
+                            if (position == 0) {
+                                num1.setText("?");
+                            } else if (position == 1) {
+                                ope.setText("?");
+                            } else if (position == 2) {
+                                num2.setText("?");
+                            } else {
+                                result.setText("?");
+                            }
+                            notice.setText("¡Acertaste! Prueba con una nueva operación");
+                        } else if ((position == 1 && op == 0 && input.getText().strip().equals("+")) ||
+                                (position == 1 && op == 1 && input.getText().strip().equals("-")) ||
+                                        (position == 1 && op == 2 && input.getText().strip()
+                                                .equalsIgnoreCase("x") ||
+                                                input.getText().strip().equals("*")) ||
+                                                (position == 1 && op == 3 && input.getText().strip().equals(":") ||
+                                                input.getText().strip().equals("/"))) {
+                            game1Success(success1, n1, n2, op, nr, position);
+                            if (position == 0) {
+                                num1.setText("?");
+                            } else if (position == 1) {
+                                ope.setText("?");
+                            } else if (position == 2) {
+                                num2.setText("?");
+                            } else {
+                                result.setText("?");
+                            }
+                            notice.setText("¡Acertaste! Prueba con una nueva operación");
+                        } else {
+                        }
+                    }
+                });
         // Botón menú principal.
         Button returner = new Button("Volver al menú de inicio");
         returner.setFont(FSIZE);
@@ -160,13 +198,14 @@ public class QuadGames extends Application {
         root1.getChildren().addAll(score1, heading, operation, input, aInput, notice, returner);
         root1.setAlignment(Pos.CENTER);
 
-        games[0] = new Scene(root1,640, 480);
+        games[0] = new Scene(root1, 640, 480);
 
         // Asignamos la pantalla de inicio
         stage.setScene(main);
         stage.show();
     }
-    private static double operator (int x, int y, int o) {
+
+    private static double operator(int x, int y, int o) {
         switch (o) {
             case 0:
                 return x + y;
@@ -181,7 +220,7 @@ public class QuadGames extends Application {
         }
     }
 
-    private static String assignOper (int o) {
+    private static String assignOper(int o) {
         switch (o) {
             case 0:
                 return "+";
@@ -196,6 +235,21 @@ public class QuadGames extends Application {
         }
     }
 
+    private static void game1Success(int s, int n1, int n2, int o, double r, int p) {
+        s++;
+        n1 = random.nextInt(1, 10);
+        n2 = random.nextInt(1, 10);
+        o = random.nextInt(0, 4);
+        r = operator(n1, n2, o);
+        p = random.nextInt(0, 4);
+    }
 
-    private static void main (String[] args) {launch();}
+    private static void game1Faulire(int f) {
+        f++;
+    }
+
+
+    private static void main(String[] args) {
+        launch();
+    }
 }
