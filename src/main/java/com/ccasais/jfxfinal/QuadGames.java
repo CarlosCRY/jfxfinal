@@ -14,9 +14,11 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
-// Para crear los juegos necesitaremos Random y Scanner
+// Para crear los juegos necesitaremos Random
 import java.util.Random;
-import java.util.Scanner;
+
+// Para lidear con los números decimales, necesitaremos DecimalFormat
+import java.text.DecimalFormat;
 
 import java.io.IOException;
 
@@ -32,14 +34,13 @@ public class QuadGames extends Application {
     // Para que tengan permanencia
     private static int[] success = new int[COMOQUECUATRO];
     private static int[] fail = new int[COMOQUECUATRO];
-    // Variables estáticas de el primer juego
-    private int n1;
-    private int n2;
-    private int op;
-    private double nr;
-    private int position;
+    // Aquí van 2 variables que tuve que convertir en estáticas
+    private static int position1;
+    private static String solution1;
+    // La librería "Random" para poder generar randomización.
     private static Random random = new Random();
-    private static Scanner scr = new Scanner(System.in);
+    // DecimalFormat para simplificar los decimales
+    private static DecimalFormat df = new DecimalFormat("0.#");
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -83,12 +84,6 @@ public class QuadGames extends Application {
         // Primer juego: OperAdivinación
         //
 
-        // Las variables del juego
-        int n1 = random.nextInt(1, 10);
-        int n2 = random.nextInt(1, 10);
-        int op = random.nextInt(0, 4);
-        double nr = operator(n1, n2, op);
-        int position = random.nextInt(0, 4);
         // La raiz
         VBox root1 = new VBox();
         // El panel de puntuación
@@ -109,17 +104,19 @@ public class QuadGames extends Application {
         score1.setAlignment(Pos.TOP_RIGHT);
         // Las instrucciones
         Label heading = new Label("Adivina la parte que falta\nLos números están entre 1 y 9\n" +
-                "La operación puede ser una suma, resta, multiplicación o división");
+                "La operación puede ser una suma, resta, multiplicación o división\n" +
+                "Las divisiones redondean el primer decimal. Usa siempre la \",\"");
         heading.setFont(new Font(20));
         heading.setTextAlignment(CENTER);
         VBox.setMargin(heading, IMARGIN);
         // La operación
         HBox operation = new HBox();
-        Label num1 = new Label(String.valueOf(n1));
-        Label ope = new Label(assignOper(op));
-        Label num2 = new Label(String.valueOf(n2));
+        Label num1 = new Label();
+        Label ope = new Label();
+        Label num2 = new Label();
         Label equa = new Label("=");
-        Label result = new Label(String.valueOf(nr));
+        Label result = new Label();
+        game1assign(num1, ope, num2, result);
         HBox.setMargin(num1, IMARGIN);
         num1.setFont(FSIZE);
         HBox.setMargin(num2, IMARGIN);
@@ -130,15 +127,7 @@ public class QuadGames extends Application {
         equa.setFont(FSIZE);
         HBox.setMargin(result, IMARGIN);
         result.setFont(FSIZE);
-        if (position == 0) {
-            num1.setText("?");
-        } else if (position == 1) {
-            ope.setText("?");
-        } else if (position == 2) {
-            num2.setText("?");
-        } else {
-            result.setText("?");
-        }
+
         operation.getChildren().addAll(num1, ope, num2, equa, result);
         operation.setAlignment(Pos.CENTER);
         // La parte interactiva
@@ -156,53 +145,25 @@ public class QuadGames extends Application {
         aInput.setOnAction(e -> {
                     if (input.getText().isEmpty()) {
                         notice.setText("¡Oye! ¡Deja de pulsar el botón sin escribir nada antes!");
+                    } else if (input.getText().strip().equals(solution1)){
+                        success[0]++;
+                        sn1.setText(String.valueOf(success[0]));
+                        notice.setText("¡Acertaste! Prueba con una nueva operación");
+                        game1assign(num1, ope, num2, result);
+                    } else if (input.getText().strip().equals("*") && solution1.equals("x")){
+                        success[0]++;
+                        sn1.setText(String.valueOf(success[0]));
+                        notice.setText("¡Acertaste! Prueba con una nueva operación");
+                        game1assign(num1, ope, num2, result);
+                    } else if (input.getText().strip().equals("/") && solution1.equals(":")){
+                        success[0]++;
+                        sn1.setText(String.valueOf(success[0]));
+                        notice.setText("¡Acertaste! Prueba con una nueva operación");
+                        game1assign(num1, ope, num2, result);
                     } else {
-                        if ((position == 0 && input.getText().strip().equals(String.valueOf(n1))) ||
-                                (position == 2 && input.getText().strip().equals(String.valueOf(n2))) ||
-                                    (position == 3 && input.getText().strip().equals(String.valueOf(nr)))) {
-                            game1Success(success[0], n1, n2, op, nr, position);
-                            sn1.setText(String.valueOf(success[0]));
-                            num1.setText(String.valueOf(n1));
-                            num2.setText(String.valueOf(n2));
-                            result.setText(String.valueOf(nr));
-                            ope.setText(assignOper(op));
-                            if (position == 0) {
-                                num1.setText("?");
-                            } else if (position == 1) {
-                                ope.setText("?");
-                            } else if (position == 2) {
-                                num2.setText("?");
-                            } else {
-                                result.setText("?");
-                            }
-                            notice.setText("¡Acertaste! Prueba con una nueva operación");
-                        } else if ((position == 1 && op == 0 && input.getText().strip().equals("+")) ||
-                                (position == 1 && op == 1 && input.getText().strip().equals("-")) ||
-                                        (position == 1 && op == 2 && (input.getText().strip().equalsIgnoreCase("x")
-                                                || input.getText().strip().equals("*"))) ||
-                                                (position == 1 && op == 3 && (input.getText().strip().equals(":") ||
-                                                input.getText().strip().equals("/")))) {
-                            game1Success(success[0], n1, n2, op, nr, position);
-                            sn1.setText(String.valueOf(success[0]));
-                            num1.setText(String.valueOf(n1));
-                            num2.setText(String.valueOf(n2));
-                            result.setText(String.valueOf(nr));
-                            ope.setText(assignOper(op));
-                            if (position == 0) {
-                                num1.setText("?");
-                            } else if (position == 1) {
-                                ope.setText("?");
-                            } else if (position == 2) {
-                                num2.setText("?");
-                            } else {
-                                result.setText("?");
-                            }
-                            notice.setText("¡Acertaste! Prueba con una nueva operación");
-                        } else {
-                            fail[0]++;
-                            fn1.setText(String.valueOf(fail[0]));
-                            notice.setText("¡Fallaste! Intenta de nuevo");
-                        }
+                        fail[0]++;
+                        fn1.setText(String.valueOf(fail[0]));
+                        notice.setText("¡Fallaste! Intenta de nuevo");
                     }
                 });
         // Botón menú principal.
@@ -220,15 +181,15 @@ public class QuadGames extends Application {
         stage.show();
     }
 
-    private static double operator(int x, int y, int o) {
+    private static double operator(Double x, Double y, String o) {
         switch (o) {
-            case 0:
+            case "+":
                 return x + y;
-            case 1:
+            case "-":
                 return x - y;
-            case 2:
+            case "x":
                 return x * y;
-            case 3:
+            case ":":
                 return x / y;
             default:
                 return 0;
@@ -249,13 +210,26 @@ public class QuadGames extends Application {
                 return "?";
         }
     }
-
-    private void game1assign() {
-        n1 = random.nextInt(1, 10);
-        n2 = random.nextInt(1, 10);
-        o = random.nextInt(0, 4);
-        r = operator(n1, n2, o);
-        p = random.nextInt(0, 4);
+    private void game1assign(Label n1, Label o, Label n2, Label nr) {
+        n1.setText(String.valueOf(random.nextInt(1, 10)));
+        o.setText((assignOper(random.nextInt(0, 4))));
+        n2.setText(String.valueOf(random.nextInt(1, 10)));
+        nr.setText(String.valueOf(
+                df.format(operator(Double.valueOf(n1.getText()),Double.valueOf(n2.getText()),o.getText()))));
+        position1 = random.nextInt(0, 4);
+        if (position1 == 0) {
+            solution1 = n1.getText();
+            n1.setText("?");
+        } else if (position1 == 1) {
+            solution1 = o.getText();
+            o.setText("?");
+        } else if (position1 == 2) {
+            solution1 = n2.getText();
+            n2.setText("?");
+        } else {
+            solution1 = nr.getText();
+            nr.setText("?");
+        }
     }
 
     private static void main(String[] args) {
