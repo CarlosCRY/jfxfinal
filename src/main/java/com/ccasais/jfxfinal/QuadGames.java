@@ -69,8 +69,9 @@ public class QuadGames extends Application {
         gButtons[2].setText("Clickea la O");
         gamebuttons.add(gButtons[2], 0, 1);
         gButtons[2].setOnAction(e -> stage.setScene(games[2]));
-        gButtons[3].setText("4");
+        gButtons[3].setText("¿Cómo que cuatro?");
         gamebuttons.add(gButtons[3], 1, 1);
+        gButtons[3].setOnAction(e -> stage.setScene(games[3]));
         gamebuttons.setAlignment(Pos.CENTER);
         VBox.setMargin(gamebuttons, IMARGIN);
         // Asignamos todo a la raíz de la pantalla principal.
@@ -343,8 +344,95 @@ public class QuadGames extends Application {
         root3.getChildren().addAll(score3, heading3, field, returner3);
         root3.setAlignment(Pos.CENTER);
 
-        // Declaramos el segundo juego.
+        // Declaramos el tercer juego.
         games[2] = new Scene(root3, 640, 480);
+
+        //
+        // Cuarto juego: ¿Como que cuatro?
+        //
+
+        // La raiz
+        VBox root4 = new VBox();
+        // El panel de puntuación
+        HBox score4 = new HBox();
+        Label scoring4 = new Label("Aciertos");
+        HBox.setMargin(scoring4, IMARGIN);
+        scoring4.setFont(FSIZE);
+        Label sn4 = new Label(String.valueOf(success[3]));
+        HBox.setMargin(sn4, IMARGIN);
+        sn4.setFont(FSIZE);
+        Label failing4 = new Label("Fallos");
+        HBox.setMargin(failing4, IMARGIN);
+        failing4.setFont(FSIZE);
+        Label fn4 = new Label(String.valueOf(fail[3]));
+        HBox.setMargin(fn4, IMARGIN);
+        fn4.setFont(FSIZE);
+        score4.getChildren().addAll(scoring4, sn4, failing4, fn4);
+        score4.setAlignment(Pos.TOP_RIGHT);
+        // Las instrucciones
+        Label heading4 = new Label("¿Es este número múltiplo de 4?\n" +
+                "Elige la opción correcta");
+        heading4.setFont(new Font(20));
+        heading4.setTextAlignment(CENTER);
+        VBox.setMargin(heading4, IMARGIN);
+        // Letrero de aviso
+        Label notice4 = new Label();
+        notice4.setFont(FSIZE);
+        VBox.setMargin(notice4, IMARGIN);
+        notice4.setTextAlignment(CENTER);
+        // El número
+        Label tNumber = new Label();
+        tNumber.setFont(new Font(24));
+        VBox.setMargin(tNumber, IMARGIN);
+        tNumber.setTextAlignment(CENTER);
+        whatDoYouMeanFour(tNumber);
+        // Los botones
+        HBox yon = new HBox();
+        Button yes = new Button("Sí");
+        yes.setOnAction(e -> {
+            // Resultados de sí
+            if (Double.valueOf(tNumber.getText()) % 4 == 0) {
+                success[3]++;
+                sn4.setText(String.valueOf(success[3]));
+                notice4.setText("¡Exacto! ¡Es múltiplo de 4!\nPrueba con el siguiente número");
+            } else {
+                fail[3]++;
+                fn4.setText(String.valueOf(fail[3]));
+                notice4.setText("¡Fallaste! ¡No es múltiplo de 4!\n¿Que tal si lo intentas de nuevo con este número?");
+            }
+            whatDoYouMeanFour(tNumber);
+        });
+        HBox.setMargin(yes, IMARGIN);
+        yes.setFont(FSIZE);
+        Button no = new Button("No");
+        no.setOnAction(e -> {
+            // Resultados de no
+            if (Double.valueOf(tNumber.getText()) % 4 != 0) {
+                success[3]++;
+                sn4.setText(String.valueOf(success[3]));
+                notice4.setText("¡Exacto! ¡No es múltiplo de 4!\nPrueba con el siguiente número");
+            } else {
+                fail[3]++;
+                fn4.setText(String.valueOf(fail[3]));
+                notice4.setText("¡Fallaste! ¡Es múltiplo de 4!\n¿Que tal si lo intentas de nuevo con este número?");
+            }
+            whatDoYouMeanFour(tNumber);
+        });
+        HBox.setMargin(no, IMARGIN);
+        no.setFont(FSIZE);
+        yon.getChildren().addAll(yes, no);
+        yon.setAlignment(Pos.CENTER);
+        // Botón menú principal.
+        Button returner4 = new Button("Volver al menú de inicio");
+        returner4.setFont(FSIZE);
+        VBox.setMargin(returner4, IMARGIN);
+        returner4.setOnAction(e -> stage.setScene(main));
+        // La asignación de todo a root4
+        root4.getChildren().addAll(score4, heading4, notice4, tNumber, yon, returner4);
+        root4.setAlignment(Pos.CENTER);
+
+        // Declaramos el segundo juego.
+        games[3] = new Scene(root4, 640, 480);
 
         // Asignamos la pantalla de inicio
         stage.setScene(main);
@@ -414,6 +502,14 @@ public class QuadGames extends Application {
             holes[x][y].setOnAction(null);
             whereIsMole(holes, score);
         });
+    }
+
+    private void whatDoYouMeanFour (Label x) {
+        int y = random.nextInt(1000, 10000);
+        if (y % 2 != 0) {
+            y++;
+        }
+        x.setText(String.valueOf(y));
     }
 
     // Lanzador
