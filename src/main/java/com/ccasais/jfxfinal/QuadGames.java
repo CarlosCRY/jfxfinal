@@ -310,7 +310,7 @@ public class QuadGames extends Application {
         score3.setAlignment(Pos.TOP_RIGHT);
         // Las instrucciones
         Label heading3 = new Label("¡Las empanadillas se esconden entre los cruasanes!\n" +
-                "Pulsa la empanadilla para ganar puntos. ¡Los cruasanes penalizan!");
+                "Pulsa la empanadilla para ganar puntos.\n¡Los cruasanes penalizan!");
         heading3.setFont(new Font(20));
         heading3.setTextAlignment(CENTER);
         VBox.setMargin(heading3, IMARGIN);
@@ -321,8 +321,8 @@ public class QuadGames extends Application {
         Button[][] holes = new Button[5][5];
         for (int i = 0; i <= COMOQUECUATRO; i++) {
             for (int j = 0; j <= COMOQUECUATRO; j++) {
-                holes[i][j] = new Button("\uD83E\uDD50");
-                holes[i][j].setFont(new Font("Segoe UI Emoji", 20));
+                holes[i][j] = new Button("A");
+                holes[i][j].setFont(FSIZE);
                 field.add(holes[i][j], i, j);
                 holes[i][j].setPrefSize(60, 40);
                 holes[i][j].setOnAction(f -> {
@@ -496,11 +496,11 @@ public class QuadGames extends Application {
     private void whereIsGyoza(Button[][] holes, Label score1, Label score2) {
         int x = random.nextInt(0, 5);
         int y = random.nextInt(0, 5);
-        holes[x][y].setText("\uD83E\uDD5F");
+        holes[x][y].setText("O");
         holes[x][y].setOnAction(s -> {
             success[2]++;
             score1.setText(String.valueOf(success[2]));
-            holes[x][y].setText("\uD83E\uDD50");
+            holes[x][y].setText("A");
             holes[x][y].setOnAction(f -> {
                 fail[2]++;
                 score2.setText(String.valueOf(fail[2]));
