@@ -66,7 +66,7 @@ public class QuadGames extends Application {
         gButtons[1].setText("Piedra, papel o tijeras");
         gamebuttons.add(gButtons[1], 1, 0);
         gButtons[1].setOnAction(e -> stage.setScene(games[1]));
-        gButtons[2].setText("Clickea la O");
+        gButtons[2].setText("Caza empanadillas");
         gamebuttons.add(gButtons[2], 0, 1);
         gButtons[2].setOnAction(e -> stage.setScene(games[2]));
         gButtons[3].setText("¿Cómo que cuatro?");
@@ -143,33 +143,33 @@ public class QuadGames extends Application {
         VBox.setMargin(notice1, IMARGIN);
         // Definimos aquí lo que hace "aInput" para que sepa que "notice" existe
         aInput.setOnAction(e -> {
-                    // Si el jugador no introduce nada
-                    if (input.getText().isBlank()) {
-                        notice1.setText("¡Oye! ¡Deja de pulsar el botón sin escribir nada antes!");
-                    // Primer caso si acierta
-                    } else if (input.getText().strip().equals(solution1)){
-                        success[0]++;
-                        sn1.setText(String.valueOf(success[0]));
-                        notice1.setText("¡Acertaste! Prueba con una nueva operación");
-                        game1assign(num1, ope, num2, result);
-                    // En los dos siguientes casos se tiene en cuenta que el jugador introduzca el símbolo alternativo
-                    } else if (input.getText().strip().equals("*") && solution1.equals("x")){
-                        success[0]++;
-                        sn1.setText(String.valueOf(success[0]));
-                        notice1.setText("¡Acertaste! Prueba con una nueva operación");
-                        game1assign(num1, ope, num2, result);
-                    } else if (input.getText().strip().equals("/") && solution1.equals(":")){
-                        success[0]++;
-                        sn1.setText(String.valueOf(success[0]));
-                        notice1.setText("¡Acertaste! Prueba con una nueva operación");
-                        game1assign(num1, ope, num2, result);
-                    // Para los fallos
-                    } else {
-                        fail[0]++;
-                        fn1.setText(String.valueOf(fail[0]));
-                        notice1.setText("¡Fallaste! Intenta de nuevo");
-                    }
-                });
+            // Si el jugador no introduce nada
+            if (input.getText().isBlank()) {
+                notice1.setText("¡Oye! ¡Deja de pulsar el botón sin escribir nada antes!");
+                // Primer caso si acierta
+            } else if (input.getText().strip().equals(solution1)) {
+                success[0]++;
+                sn1.setText(String.valueOf(success[0]));
+                notice1.setText("¡Acertaste! Prueba con una nueva operación");
+                game1assign(num1, ope, num2, result);
+                // En los dos siguientes casos se tiene en cuenta que el jugador introduzca el símbolo alternativo
+            } else if (input.getText().strip().equals("*") && solution1.equals("x")) {
+                success[0]++;
+                sn1.setText(String.valueOf(success[0]));
+                notice1.setText("¡Acertaste! Prueba con una nueva operación");
+                game1assign(num1, ope, num2, result);
+            } else if (input.getText().strip().equals("/") && solution1.equals(":")) {
+                success[0]++;
+                sn1.setText(String.valueOf(success[0]));
+                notice1.setText("¡Acertaste! Prueba con una nueva operación");
+                game1assign(num1, ope, num2, result);
+                // Para los fallos
+            } else {
+                fail[0]++;
+                fn1.setText(String.valueOf(fail[0]));
+                notice1.setText("¡Fallaste! Intenta de nuevo");
+            }
+        });
         // Botón menú principal.
         Button returner1 = new Button("Volver al menú de inicio");
         returner1.setFont(FSIZE);
@@ -225,7 +225,7 @@ public class QuadGames extends Application {
                 success[1]++;
                 sn2.setText(String.valueOf(success[1]));
                 notice2.setText("Elijo tijeras.\nPiedra gana a tijeras\n¡Vences! ¿Quieres seguir?");
-            } else if (enemy == 0){
+            } else if (enemy == 0) {
                 notice2.setText("Elijo piedra.\nPiedra contra piedra\n¡Empate! Prueba otra vez");
             } else {
                 fail[1]++;
@@ -243,7 +243,7 @@ public class QuadGames extends Application {
                 success[1]++;
                 sn2.setText(String.valueOf(success[1]));
                 notice2.setText("Elijo piedra.\nPapel gana a piedra\n¡Vences! ¿Quieres seguir?");
-            } else if (enemy == 1){
+            } else if (enemy == 1) {
                 notice2.setText("Elijo papel.\nPapel contra papel\n¡Empate! Prueba otra vez");
             } else {
                 fail[1]++;
@@ -261,7 +261,7 @@ public class QuadGames extends Application {
                 success[1]++;
                 sn2.setText(String.valueOf(success[1]));
                 notice2.setText("Elijo papel.\nTijeras gana a papel\n¡Vences! ¿Quieres seguir?");
-            } else if (enemy == 2){
+            } else if (enemy == 2) {
                 notice2.setText("Elijo tijeras.\nTijeras contra tijeras\n¡Empate! Prueba otra vez");
             } else {
                 fail[1]++;
@@ -287,54 +287,52 @@ public class QuadGames extends Application {
         games[1] = new Scene(root2, 640, 480);
 
         //
-        // Tercer juego: Mata-topos
+        // Tercer juego: Caza Empanadillas
         //
 
         // La raiz
         VBox root3 = new VBox();
         // El panel de puntuación
         HBox score3 = new HBox();
-        Label scoring3 = new Label("Relajación");
+        Label scoring3 = new Label("Aciertos");
         HBox.setMargin(scoring3, IMARGIN);
-        scoring2.setFont(FSIZE);
+        scoring3.setFont(FSIZE);
         Label sn3 = new Label(String.valueOf(success[2]));
         HBox.setMargin(sn3, IMARGIN);
         sn3.setFont(FSIZE);
-        // Label failing3 = new Label("Fallos");
-        // HBox.setMargin(failing3, IMARGIN);
-        // failing3.setFont(FSIZE);
-        // Label fn3 = new Label(String.valueOf(fail[2]));
-        // HBox.setMargin(fn3, IMARGIN);
-        // fn3.setFont(FSIZE);
-        score3.getChildren().addAll(scoring3, sn3);
+        Label failing3 = new Label("Fallos");
+        HBox.setMargin(failing3, IMARGIN);
+        failing3.setFont(FSIZE);
+        Label fn3 = new Label(String.valueOf(fail[2]));
+        HBox.setMargin(fn3, IMARGIN);
+        fn3.setFont(FSIZE);
+        score3.getChildren().addAll(scoring3, sn3, failing3, fn3);
         score3.setAlignment(Pos.TOP_RIGHT);
         // Las instrucciones
-        Label heading3 = new Label("¿Que tal si nos relajamos un poco?\n" +
-                "Pulsa la O para relajarte (A falta de burbujas)");
+        Label heading3 = new Label("¡Las empanadillas se esconden entre los cruasanes!\n" +
+                "Pulsa la empanadilla para ganar puntos. ¡Los cruasanes penalizan!");
         heading3.setFont(new Font(20));
         heading3.setTextAlignment(CENTER);
         VBox.setMargin(heading3, IMARGIN);
-        // Esta vez ponemos el letrero de aviso antes
         // Los botones
         GridPane field = new GridPane();
-        ColumnConstraints cC = new ColumnConstraints();
-        cC.setHgrow(Priority.ALWAYS);
-        cC.setFillWidth(true);
-        RowConstraints rC = new RowConstraints();
-        rC.setVgrow(Priority.ALWAYS);
-        rC.setFillHeight(true);
+        field.setVgap(20);
+        field.setHgap(60);
         Button[][] holes = new Button[5][5];
         for (int i = 0; i <= COMOQUECUATRO; i++) {
-            field.getColumnConstraints().add(cC);
             for (int j = 0; j <= COMOQUECUATRO; j++) {
-                holes[i][j] = new Button();
-                holes[i][j].setFont(FSIZE);
+                holes[i][j] = new Button("\uD83E\uDD50");
+                holes[i][j].setFont(new Font("Segoe UI Emoji", 20));
                 field.add(holes[i][j], i, j);
-                field.getRowConstraints().add(rC);
-                holes[i][j].setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+                holes[i][j].setPrefSize(60, 40);
+                holes[i][j].setOnAction(f -> {
+                    fail[2]++;
+                    fn3.setText(String.valueOf(fail[2]));
+                });
             }
         }
-        whereIsMole(holes, sn3);
+        whereIsGyoza(holes, sn3, fn3);
+        field.setAlignment(Pos.BOTTOM_CENTER);
         // Botón menú principal.
         Button returner3 = new Button("Volver al menú de inicio");
         returner3.setFont(FSIZE);
@@ -438,6 +436,7 @@ public class QuadGames extends Application {
         stage.setScene(main);
         stage.show();
     }
+
     // Función para realizar la operación del 1º juego
     private double operator(Double x, Double y, String o) {
         switch (o) {
@@ -453,6 +452,7 @@ public class QuadGames extends Application {
                 return 0;
         }
     }
+
     // Función para asignar operador
     private String assignOper(int o) {
         switch (o) {
@@ -468,13 +468,14 @@ public class QuadGames extends Application {
                 return "?";
         }
     }
+
     // Función para modificar las etiquetas del juego 1 usando Random.
     private void game1assign(Label n1, Label o, Label n2, Label nr) {
         n1.setText(String.valueOf(random.nextInt(1, 10)));
         o.setText((assignOper(random.nextInt(0, 4))));
         n2.setText(String.valueOf(random.nextInt(1, 10)));
         nr.setText(String.valueOf(
-                df.format(operator(Double.valueOf(n1.getText()),Double.valueOf(n2.getText()),o.getText()))));
+                df.format(operator(Double.valueOf(n1.getText()), Double.valueOf(n2.getText()), o.getText()))));
         position1 = random.nextInt(0, 4);
         if (position1 == 0) {
             solution1 = n1.getText();
@@ -490,21 +491,25 @@ public class QuadGames extends Application {
             nr.setText("?");
         }
     }
+
     // Una función para crear una asignación recursiva aleatoria.
-    private void whereIsMole (Button[][] holes, Label score){
+    private void whereIsGyoza(Button[][] holes, Label score1, Label score2) {
         int x = random.nextInt(0, 5);
         int y = random.nextInt(0, 5);
-        holes[x][y].setText("O");
-        holes[x][y].setOnAction(e -> {
+        holes[x][y].setText("\uD83E\uDD5F");
+        holes[x][y].setOnAction(s -> {
             success[2]++;
-            score.setText(String.valueOf(success[2]));
-            holes[x][y].setText("");
-            holes[x][y].setOnAction(null);
-            whereIsMole(holes, score);
+            score1.setText(String.valueOf(success[2]));
+            holes[x][y].setText("\uD83E\uDD50");
+            holes[x][y].setOnAction(f -> {
+                fail[2]++;
+                score2.setText(String.valueOf(fail[2]));
+            });
+            whereIsGyoza(holes, score1, score2);
         });
     }
 
-    private void whatDoYouMeanFour (Label x) {
+    private void whatDoYouMeanFour(Label x) {
         int y = random.nextInt(1000, 10000);
         if (y % 2 != 0) {
             y++;
