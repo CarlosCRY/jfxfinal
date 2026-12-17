@@ -8,6 +8,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
@@ -45,7 +46,6 @@ public class QuadGames extends Application {
         stage.setTitle("CryMySong presenta: CuatroJuegos");
         // Pantalla principal.
         VBox root0 = new VBox();
-        Image CMSAvatar;
         Label greetings = new Label("¡Bienvenido a CuatroJuegos!\nCreado por CryMySong\n" +
                 "Elige el juego que prefieras y G-O-Z-A");
         greetings.setFont(new Font(20));
@@ -66,7 +66,7 @@ public class QuadGames extends Application {
         gButtons[1].setText("Piedra, papel o tijeras");
         gamebuttons.add(gButtons[1], 1, 0);
         gButtons[1].setOnAction(e -> stage.setScene(games[1]));
-        gButtons[2].setText("Caza empanadillas");
+        gButtons[2].setText("Caza seises");
         gamebuttons.add(gButtons[2], 0, 1);
         gButtons[2].setOnAction(e -> stage.setScene(games[2]));
         gButtons[3].setText("¿Cómo que cuatro?");
@@ -183,7 +183,7 @@ public class QuadGames extends Application {
         games[0] = new Scene(root1, 640, 480);
 
         //
-        // Segundo juego: Hacha-lanza-espada
+        // Segundo juego: Piedra-Papel-Tijera
         //
 
         // La raiz
@@ -217,9 +217,9 @@ public class QuadGames extends Application {
         notice2.setTextAlignment(CENTER);
         // Los botones
         HBox choices = new HBox();
-        Button axeb = new Button("Piedra");
-        axeb.setOnAction(e -> {
-            // Resultados hachas
+        Button piedra = new Button("Piedra");
+        piedra.setOnAction(e -> {
+            // Resultados piedra
             int enemy = random.nextInt(3);
             if (enemy == 2) {
                 success[1]++;
@@ -233,11 +233,11 @@ public class QuadGames extends Application {
                 notice2.setText("Elijo papel.\nPiedra pierde contra papel\n¡Pierdes! ¿Quieres intentarlo de nuevo?");
             }
         });
-        HBox.setMargin(axeb, IMARGIN);
-        axeb.setFont(FSIZE);
-        Button swordb = new Button("Papel");
-        swordb.setOnAction(e -> {
-            // Resultados lanzas
+        HBox.setMargin(piedra, IMARGIN);
+        piedra.setFont(FSIZE);
+        Button papel = new Button("Papel");
+        papel.setOnAction(e -> {
+            // Resultados papel
             int enemy = random.nextInt(3);
             if (enemy == 0) {
                 success[1]++;
@@ -251,11 +251,11 @@ public class QuadGames extends Application {
                 notice2.setText("Elijo tijeras.\nPapel pierde contra tijeras\n¡Pierdes! ¿Quieres intentarlo de nuevo?");
             }
         });
-        HBox.setMargin(swordb, IMARGIN);
-        swordb.setFont(FSIZE);
-        Button lanceb = new Button("Tijeras");
-        lanceb.setOnAction(e -> {
-            // Resultados lanzas
+        HBox.setMargin(papel, IMARGIN);
+        papel.setFont(FSIZE);
+        Button tijeras = new Button("Tijeras");
+        tijeras.setOnAction(e -> {
+            // Resultados tijeras
             int enemy = random.nextInt(3);
             if (enemy == 1) {
                 success[1]++;
@@ -269,9 +269,9 @@ public class QuadGames extends Application {
                 notice2.setText("Elijo Piedra.\nTijeras pierde contra piedra\n¡Pierdes! ¿Quieres intentarlo de nuevo?");
             }
         });
-        HBox.setMargin(lanceb, IMARGIN);
-        lanceb.setFont(FSIZE);
-        choices.getChildren().addAll(axeb, swordb, lanceb);
+        HBox.setMargin(tijeras, IMARGIN);
+        tijeras.setFont(FSIZE);
+        choices.getChildren().addAll(piedra, papel, tijeras);
         choices.setAlignment(Pos.CENTER);
 
         // Botón menú principal.
@@ -287,7 +287,7 @@ public class QuadGames extends Application {
         games[1] = new Scene(root2, 640, 480);
 
         //
-        // Tercer juego: Caza Empanadillas
+        // Tercer juego: Caza seises
         //
 
         // La raiz
@@ -309,8 +309,8 @@ public class QuadGames extends Application {
         score3.getChildren().addAll(scoring3, sn3, failing3, fn3);
         score3.setAlignment(Pos.TOP_RIGHT);
         // Las instrucciones
-        Label heading3 = new Label("¡Las empanadillas se esconden entre los cruasanes!\n" +
-                "Pulsa la empanadilla para ganar puntos.\n¡Los cruasanes penalizan!");
+        Label heading3 = new Label("¡Los 6s se esconden entre las Gs!\n" +
+                "Pulsa el 6 para ganar puntos. ¡Pulsar las Gs penaliza!");
         heading3.setFont(new Font(20));
         heading3.setTextAlignment(CENTER);
         VBox.setMargin(heading3, IMARGIN);
@@ -321,7 +321,7 @@ public class QuadGames extends Application {
         Button[][] holes = new Button[5][5];
         for (int i = 0; i <= COMOQUECUATRO; i++) {
             for (int j = 0; j <= COMOQUECUATRO; j++) {
-                holes[i][j] = new Button("A");
+                holes[i][j] = new Button("G");
                 holes[i][j].setFont(FSIZE);
                 field.add(holes[i][j], i, j);
                 holes[i][j].setPrefSize(60, 40);
@@ -331,7 +331,7 @@ public class QuadGames extends Application {
                 });
             }
         }
-        whereIsGyoza(holes, sn3, fn3);
+        whereIsSix(holes, sn3, fn3);
         field.setAlignment(Pos.BOTTOM_CENTER);
         // Botón menú principal.
         Button returner3 = new Button("Volver al menú de inicio");
@@ -493,19 +493,19 @@ public class QuadGames extends Application {
     }
 
     // Una función para crear una asignación recursiva aleatoria.
-    private void whereIsGyoza(Button[][] holes, Label score1, Label score2) {
+    private void whereIsSix(Button[][] holes, Label score1, Label score2) {
         int x = random.nextInt(0, 5);
         int y = random.nextInt(0, 5);
-        holes[x][y].setText("O");
+        holes[x][y].setText("6");
         holes[x][y].setOnAction(s -> {
             success[2]++;
             score1.setText(String.valueOf(success[2]));
-            holes[x][y].setText("A");
+            holes[x][y].setText("G");
             holes[x][y].setOnAction(f -> {
                 fail[2]++;
                 score2.setText(String.valueOf(fail[2]));
             });
-            whereIsGyoza(holes, score1, score2);
+            whereIsSix(holes, score1, score2);
         });
     }
 
